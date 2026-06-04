@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 11: Cards and Media Objects</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row g-4">
+            <!-- Exercise 11.1: Profile Card -->
+            <div class="col-md-4">
+                <div class="card shadow-sm" style="width: 100%;">
+                    <img src="profile_avatar.png" class="card-img-top" alt="Profile Image" style="background-color: #0f172a; height: 200px; object-fit: contain;">
+                    <div class="card-body">
+                        <h5 class="card-title">Alex Johnson</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Senior Software Engineer</h6>
+                        <p class="card-text">Specializes in building modern web architectures, UX design systems, and cloud integration pipelines.</p>
+                        <a href="#" class="btn btn-primary">View Portfolio</a>
+                        <a href="#" class="btn btn-outline-secondary">Contact</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 11.2: Media Object (Bootstrap 5 Style) -->
+            <div class="col-md-8">
+                <!-- Custom Media Object 1 -->
+                <div class="d-flex align-items-center bg-white p-3 border rounded shadow-sm mb-3">
+                    <div class="flex-shrink-0">
+                        <img src="profile_avatar.png" alt="Author" class="rounded-circle" style="width: 64px; height: 64px; object-fit: cover; background-color: #0f172a;">
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="mt-0 mb-1">Alex Johnson <small class="text-muted">3 mins ago</small></h5>
+                        This is an example of a media object layout. The image is aligned to the left of the content. By utilizing flex utilities, alignment and spacing are easily controlled without dedicated classes.
+                    </div>
+                </div>
+
+                <!-- Custom Media Object 2 -->
+                <div class="d-flex align-items-center bg-white p-3 border rounded shadow-sm">
+                    <div class="flex-shrink-0">
+                        <img src="profile_avatar.png" alt="Author" class="rounded-circle" style="width: 64px; height: 64px; object-fit: cover; background-color: #0f172a;">
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="mt-0 mb-1">Emily Davis <small class="text-muted">1 hour ago</small></h5>
+                        Using Bootstrap 5's flex utilities allows complete nesting of media layouts as well. They are robust, responsive, and light on styles.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

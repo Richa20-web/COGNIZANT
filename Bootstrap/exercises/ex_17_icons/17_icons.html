@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 17: Bootstrap Icons Integration</title>
+    <!-- Link local Bootstrap CSS -->
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Link local Bootstrap Icons CSS -->
+    <link href="../../node_modules/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light pb-5">
+    <div class="container py-5">
+        <!-- Exercise 17.2: Icon-only buttons -->
+        <div class="card p-4 shadow-sm bg-white mb-5 text-center">
+            <h5 class="text-muted mb-3">Action Controls</h5>
+            
+            <div class="d-flex gap-2 justify-content-center">
+                <!-- Edit Action -->
+                <button type="button" class="btn btn-outline-primary" aria-label="Edit Item">
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+                <!-- Delete Action -->
+                <button type="button" class="btn btn-outline-danger" aria-label="Delete Item">
+                    <i class="bi bi-trash-fill"></i>
+                </button>
+                <!-- Settings Action -->
+                <button type="button" class="btn btn-outline-secondary" aria-label="Settings">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
+                <!-- Play Action -->
+                <button type="button" class="btn btn-success" aria-label="Play Video">
+                    <i class="bi bi-play-fill"></i>
+                </button>
+                <!-- Download Action -->
+                <button type="button" class="btn btn-dark" aria-label="Download Document">
+                    <i class="bi bi-download"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercise 17.1: Social icons in footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="mb-3 mb-md-0">
+                <span class="fw-semibold">DevCorp Systems</span>
+            </div>
+            
+            <!-- Social Icon Links -->
+            <div class="d-flex">
+                <a href="#" class="text-white-50 hover-text-white me-3" aria-label="GitHub">
+                    <i class="bi bi-github fs-4"></i>
+                </a>
+                <a href="#" class="text-white-50 hover-text-white me-3" aria-label="Twitter / X">
+                    <i class="bi bi-twitter-x fs-4"></i>
+                </a>
+                <a href="#" class="text-white-50 hover-text-white me-3" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin fs-4"></i>
+                </a>
+                <a href="#" class="text-white-50 hover-text-white" aria-label="Facebook">
+                    <i class="bi bi-facebook fs-4"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .hover-text-white:hover {
+            color: #ffffff !important;
+            transition: color 0.15s ease-in-out;
+        }
+    </style>
+</body>
+</html>

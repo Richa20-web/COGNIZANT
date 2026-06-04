@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 14: Display and Visibility</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            background-color: #1e293b;
+            color: white;
+            min-height: 250px;
+        }
+        .main-content {
+            background-color: #ffffff;
+            min-height: 250px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <!-- Exercise 14.1: Display Breakpoints -->
+        <div class="row g-3 mb-5">
+            <!-- Hidden on md and up -->
+            <div class="col-12 d-block d-md-none">
+                <div class="alert alert-warning text-center">
+                    <strong>Mobile Alert:</strong> This banner is only visible on mobile screens (&lt;768px).
+                </div>
+            </div>
+
+            <!-- Hidden on mobile, visible on md and up -->
+            <div class="col-12 d-none d-md-block">
+                <div class="alert alert-success text-center">
+                    <strong>Desktop/Tablet Alert:</strong> This banner is only visible on tablet and desktop screens (&ge;768px).
+                </div>
+            </div>
+
+            <!-- Visible as flex only on lg and up -->
+            <div class="col-12 d-none d-lg-flex justify-content-between align-items-center bg-dark text-white p-3 rounded">
+                <span><strong>Large Desktop Highlight:</strong> Flex aligned container!</span>
+                <span class="badge bg-danger">Large Devices Only</span>
+            </div>
+        </div>
+
+        <!-- Exercise 14.2: Tablet+ Sidebar -->
+        <div class="row g-4">
+            <!-- Sidebar: Hidden on small, displayed block on md and up -->
+            <div class="col-md-3 d-none d-md-block">
+                <div class="sidebar p-3 rounded shadow-sm">
+                    <h5>Nav Sidebar</h5>
+                    <hr>
+                    <ul class="nav nav-pills flex-column">
+                        <li class="nav-item mb-2"><a class="nav-link active btn-sm" href="#">Dashboard</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link text-white btn-sm" href="#">Subscribers</a></li>
+                        <li class="nav-item mb-2"><a class="nav-link text-white btn-sm" href="#">Payments</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9 col-12">
+                <div class="main-content p-4 border rounded shadow-sm">
+                    <h5>Main Dashboard Area</h5>
+                    <hr>
+                    <p>This workspace represents your main content dashboard. On smaller screen widths, it expands to consume the full row width (12 columns) because the sidebar on the left goes into a <code>d-none</code> state.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

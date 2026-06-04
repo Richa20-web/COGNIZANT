@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 16: Positioning Utilities</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light pb-5">
+    <div class="container py-5">
+        <!-- Exercise 16.2: Absolute Overlay Badge -->
+        <div class="row justify-content-center">
+            <div class="col-sm-6 col-md-4">
+                <!-- Relative Card Container -->
+                <div class="card position-relative shadow-sm overflow-hidden">
+                    <!-- Absolute Badge -->
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-danger px-3 py-2 fs-6 shadow">
+                        SALE
+                    </span>
+                    <img src="../ex_11_cards/profile_avatar.png" class="card-img-top" alt="Item Image" style="background-color: #0f172a; height: 220px; object-fit: contain;">
+                    <div class="card-body">
+                        <h5 class="card-title">Professional Toolkit</h5>
+                        <p class="card-text text-muted">A full suite of modern developer templates and vector assets.</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="h5 mb-0 text-success fw-bold">$29.99</span>
+                            <span class="text-decoration-line-through text-muted">$49.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercise 16.1: Fixed Footer -->
+    <footer class="position-fixed bottom-0 start-0 end-0 w-100 bg-dark text-white p-3 text-center shadow-lg" style="z-index: 1030;">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="small">&copy; 2026 DevCorp. All rights reserved.</span>
+            <span class="badge bg-warning text-dark">Fixed Footer</span>
+        </div>
+    </footer>
+</body>
+</html>

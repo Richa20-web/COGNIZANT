@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Hub | Local Event Portal</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover, filter, and register for local community events instantly. Explore upcoming music concerts, baking workshops, code bootcamps and more.">
+  <meta name="keywords" content="community events, local events, music festival, baking workshop, web development bootcamp">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- jQuery CDN (Required for Task 14) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Background decorative glows -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- App Shell Container -->
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fa-solid fa-people-roof"></i></div>
+        <div>
+          <h1>CommunityHub</h1>
+          <p class="subtitle">Connect. Learn. Grow together.</p>
+        </div>
+      </div>
+      
+      <!-- Stats Dashboard -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon icon-events"><i class="fa-solid fa-calendar-days"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Active Events</span>
+            <span class="stat-value" id="stat-active-events">0</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-registrations"><i class="fa-solid fa-ticket"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">My Registrations</span>
+            <span class="stat-value" id="stat-user-regs">0</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-music"><i class="fa-solid fa-music"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Music Bookings (Closure)</span>
+            <span class="stat-value" id="stat-music-regs">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Control Bar: Search & Filters -->
+      <section class="controls-section">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Quick search events by name... (keydown to trigger)" autocomplete="off">
+        </div>
+        
+        <div class="filter-box">
+          <label for="category-select"><i class="fa-solid fa-filter"></i> Category:</label>
+          <select id="category-select">
+            <option value="All">All Categories</option>
+            <option value="Music">Music</option>
+            <option value="Food">Food</option>
+            <option value="Technology">Technology</option>
+            <option value="Health">Health</option>
+            <option value="Sports">Sports</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Events View (Grid) -->
+      <section class="events-section">
+        <!-- Loading Spinner (Task 9) -->
+        <div class="loading-container" id="events-loader">
+          <div class="spinner"></div>
+          <p>Fetching community events from endpoint...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="empty-state">
+          <i class="fa-solid fa-calendar-xmark empty-icon"></i>
+          <h3>No Events Found</h3>
+          <p>We couldn't find any events matching your search or filters. Try adjusting your selections.</p>
+        </div>
+
+        <!-- Event Cards Container -->
+        <div class="events-grid" id="events-grid"></div>
+      </section>
+    </main>
+
+    <!-- Registration Modal Form (Task 11) -->
+    <div class="modal-overlay hidden" id="register-modal">
+      <div class="modal-card">
+        <button class="close-modal-btn" id="close-modal-btn">&times;</button>
+        <div class="modal-header">
+          <div class="modal-title-icon"><i class="fa-solid fa-file-signature"></i></div>
+          <div>
+            <h2 id="modal-event-title">Event Registration</h2>
+            <p id="modal-event-subtitle">Secure your ticket for this community event</p>
+          </div>
+        </div>
+        
+        <form id="registration-form" novalidate>
+          <!-- Hidden Input for Event ID -->
+          <input type="hidden" id="form-event-id" name="eventId">
+          
+          <div class="form-group">
+            <label for="form-name"><i class="fa-solid fa-user"></i> Full Name</label>
+            <input type="text" id="form-name" name="name" placeholder="John Doe">
+            <span class="inline-error" id="error-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="form-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+            <input type="email" id="form-email" name="email" placeholder="john.doe@example.com">
+            <span class="inline-error" id="error-email"></span>
+            <small class="form-tip">Type "fail" in email to trigger mock API server-side failure.</small>
+          </div>
+          
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="cancel-registration-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="submit-registration-btn">
+              <span class="btn-text">Confirm Registration</span>
+              <span class="btn-spinner hidden"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Interactive Dev Lab & Inspector Console Overlay -->
+    <section class="dev-lab-panel">
+      <div class="dev-lab-header" id="dev-lab-toggle">
+        <div class="dev-lab-title">
+          <i class="fa-solid fa-flask"></i>
+          <span>Interactive Dev Lab & JS Exercise Inspector</span>
+        </div>
+        <div class="dev-lab-controls">
+          <span class="badge">14 Exercises Running</span>
+          <i class="fa-solid fa-chevron-up toggle-chevron" id="dev-lab-chevron"></i>
+        </div>
+      </div>
+      
+      <div class="dev-lab-body" id="dev-lab-content">
+        <!-- Tabs Nav -->
+        <nav class="dev-tabs">
+          <button class="tab-btn active" data-tab="tab-logs">Console Output (Logs)</button>
+          <button class="tab-btn" data-tab="tab-objects">Objects & Prototypes (Task 5)</button>
+          <button class="tab-btn" data-tab="tab-arrays">Array Methods (Task 6)</button>
+          <button class="tab-btn" data-tab="tab-closures">Closures & Scope (Task 4)</button>
+          <button class="tab-btn" data-tab="tab-ajax">AJAX Fetch Monitor (Task 12 & 13)</button>
+          <button class="tab-btn" data-tab="tab-frameworks">Framework Benefits (Task 14)</button>
+        </nav>
+
+        <!-- Tab Contents -->
+        <div class="tab-content active" id="tab-logs">
+          <div class="tab-description">
+            Live logs captured from <code>console.log()</code> and script milestones.
+          </div>
+          <div class="console-screen" id="console-logs-display">
+            <!-- Simulated console streams here -->
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-objects">
+          <div class="tab-description">
+            Task 5 Verification: Defining an <code>Event</code> class, adding <code>checkAvailability()</code> to its prototype, and displaying properties with <code>Object.entries()</code>.
+          </div>
+          <div class="code-output-grid">
+            <div class="code-box">
+              <h4>Prototype Verification Code Output</h4>
+              <pre id="obj-prototype-result">Loading prototype verification...</pre>
+            </div>
+            <div class="code-box">
+              <h4>Object.entries() of active Event</h4>
+              <pre id="obj-entries-result">Select or load an event to inspect its entries...</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-arrays">
+          <div class="tab-description">
+            Task 6 Verification: Operations on the array of all events. Showcasing filtering and mapping results.
+          </div>
+          <div class="code-output-grid">
+            <div class="code-box">
+              <h4>Music Events (.filter() result)</h4>
+              <pre id="array-filter-result">Loading array filters...</pre>
+            </div>
+            <div class="code-box">
+              <h4>Formatted Display Cards (.map() result)</h4>
+              <pre id="array-map-result">Loading mapped cards...</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-closures">
+          <div class="tab-description">
+            Task 4 Verification: Utilizing a closure to securely maintain registration counts specifically for the "Music" category.
+          </div>
+          <div class="closure-dashboard">
+            <div class="closure-stat">
+              <span class="closure-num" id="closure-counter-val">0</span>
+              <span class="closure-label">Music Registrations Tracked in Closure State</span>
+            </div>
+            <div class="closure-explanation">
+              <p><strong>Under the hood:</strong> The <code>createCategoryTracker("Music")</code> function returns an inner function that holds a lexical scope reference to a local <code>count</code> variable. It increments this counter and updates our dashboard metrics securely without exposing the counter globally.</p>
+              <button class="btn btn-secondary btn-sm" id="btn-force-closure-inc">Increment Closure Manually</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-ajax">
+          <div class="tab-description">
+            Task 12 & 13 Verification: Intercepted fetch POST requests, request headers, payload contents, and server responses (Network Tab simulation).
+          </div>
+          <div class="code-output-grid">
+            <div class="code-box">
+              <h4>Last POST Payload Sent</h4>
+              <pre id="ajax-request-payload">No registrations submitted yet.</pre>
+            </div>
+            <div class="code-box">
+              <h4>HTTP Response Received</h4>
+              <pre id="ajax-response-payload">Waiting for form submission...</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-frameworks">
+          <div class="tab-description">
+            Task 14 Conclusion: Benefits of moving to Javascript Frameworks (e.g. React or Vue) vs. Vanilla JS / jQuery.
+          </div>
+          <div class="frameworks-benefits-card">
+            <h4>Benefits of React, Vue, or Angular over jQuery/Vanilla JS:</h4>
+            <ul>
+              <li>
+                <strong>Declarative UI & State Management:</strong> In vanilla JS/jQuery, developers must write manual instructions to select elements and modify the DOM (imperative style). Frameworks update the view automatically whenever state changes, eliminating tedious manual synchronization.
+              </li>
+              <li>
+                <strong>Component-Based Architecture:</strong> Layouts are broken down into self-contained, highly reusable components. This encapsulation promotes clean, modular, and maintainable application structures.
+              </li>
+              <li>
+                <strong>Virtual DOM & Performance:</strong> Frameworks optimize UI rendering by calculating minimal DOM modifications in memory before updating the real browser DOM, yielding smoother, highly performant experiences.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Javascript Logic Files -->
+  <script src="mock-api.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

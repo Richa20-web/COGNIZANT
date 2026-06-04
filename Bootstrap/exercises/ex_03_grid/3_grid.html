@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 3: Responsive Grid Layout</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .grid-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .grid-box:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="grid-box">
+                    <h4>Column 1</h4>
+                    <p class="mb-0 opacity-75">Responsive Column Grid</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="grid-box">
+                    <h4>Column 2</h4>
+                    <p class="mb-0 opacity-75">Responsive Column Grid</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="grid-box">
+                    <h4>Column 3</h4>
+                    <p class="mb-0 opacity-75">Responsive Column Grid</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

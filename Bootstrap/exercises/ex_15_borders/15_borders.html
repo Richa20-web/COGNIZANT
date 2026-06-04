@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 15: Borders, Shadows, and Corners</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row g-4">
+            <!-- Exercise 15.1: Image Border utilities -->
+            <div class="col-md-6">
+                <div class="card p-4 shadow-sm bg-white h-100">
+                    <div class="text-center py-4">
+                        <img src="../ex_11_cards/profile_avatar.png" alt="Avatar" class="border border-primary border-3 rounded-circle" style="width: 180px; height: 180px; object-fit: cover; background-color: #0f172a;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 15.2: Shadow and Pill utilities -->
+            <div class="col-md-6">
+                <div class="card p-4 shadow-lg bg-white h-100">
+                    <div class="mb-4">
+                        <label class="form-label">Search Input</label>
+                        <input type="text" class="form-control rounded-pill shadow-sm px-3" placeholder="Type search here...">
+                    </div>
+
+                    <div>
+                        <button class="btn btn-primary rounded-pill px-4 me-2">Pill Button</button>
+                        <button class="btn btn-outline-success rounded-pill px-4">Pill Outline</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

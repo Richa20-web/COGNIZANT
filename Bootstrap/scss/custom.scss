@@ -1,0 +1,16 @@
+// Custom variables overrides (Exercise 19.2)
+// Override primary color to a sleek crimson/rose shade
+$primary: #e11d48; 
+// Override default border radius to a larger, modern value (16px)
+$border-radius: 1rem; 
+
+// Import Bootstrap source stylesheet from node_modules (Exercise 19.1)
+@import "../node_modules/bootstrap/scss/bootstrap.scss";
+
+// Add some custom classes for the demo page
+.custom-theme-card {
+    border: 2px solid $primary;
+    border-radius: $border-radius;
+    background-color: #fff;
+    padding: 2rem;
+}

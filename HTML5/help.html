@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & Documentation - Community Portal</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: rgba(0, 0, 0, 0.05);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    h1 {
+      font-size: 2.25rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+    
+    ol, ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .kbd {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      font-family: monospace;
+      font-size: 0.9em;
+      color: #0f172a;
+    }
+    
+    .dev-note {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .dev-note h3 {
+      color: #1e3a8a;
+      margin-bottom: 0.5rem;
+    }
+    
+    .close-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+    
+    .close-btn:hover {
+      background-color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Portal Help &amp; User Manual</h1>
+      <p>Official guide for using and debugging the Local Community Event Portal.</p>
+    </header>
+    
+    <main>
+      <section>
+        <h2>Using the Portal</h2>
+        <p>This portal allows community residents to register for municipal events, locate venue coordinates, watch invite promos, and save customization preferences.</p>
+        <ul>
+          <li><strong>Event Gallery:</strong> Look at details and double-click any thumbnail to view a high-resolution version.</li>
+          <li><strong>Registration:</strong> Complete the validation form. Fields marked with an asterisk (*) are mandatory.</li>
+          <li><strong>Feedback:</strong> Provide real-time reviews. Our interactive elements will track character limits and provide dynamic pricing details based on the selected event category.</li>
+          <li><strong>Event Mapping:</strong> Use the "Find Nearby Events" function to enable geolocation tracking and display your exact latitude and longitude coordinates.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Developer Guide (Exercise 10: Debugging with DevTools)</h2>
+        <p>To inspect, test, and debug this browser-based portal, you can utilize the standard suite of features inside Google Chrome Developer Tools.</p>
+        
+        <div class="dev-note">
+          <h3>1. Opening Developer Tools</h3>
+          <p>Press <span class="kbd">F12</span> or right-click anywhere on the portal page and select <strong>Inspect</strong>. Alternatively, use the shortcut <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">I</span> (Windows) or <span class="kbd">Cmd</span> + <span class="kbd">Option</span> + <span class="kbd">I</span> (macOS).</p>
+        </div>
+
+        <div class="dev-note">
+          <h3>2. Inspecting Layout &amp; Live CSS Tweaks</h3>
+          <p>Navigate to the <strong>Elements</strong> tab. Click the inspect pointer icon (top-left of DevTools) and hover over items like the Welcome Banner or the registration form to check margins, borders, padding, and colors. You can edit styles live under the "Styles" pane on the right to see instant visual updates.</p>
+        </div>
+
+        <div class="dev-note">
+          <h3>3. Monitoring JavaScript Console Outputs</h3>
+          <p>Navigate to the <strong>Console</strong> tab. All interactions—such as loading the video, modifying event types, blurring the phone text field, or saving coordinates—will log debug lines. You can run interactive JS commands directly in this console shell.</p>
+        </div>
+
+        <div class="dev-note">
+          <h3>4. Setting Code Breakpoints</h3>
+          <p>Navigate to the <strong>Sources</strong> tab, open `index.html` (under the file navigator), find the inline `<script>` tags, and click on a line number (for example, inside the registration submit function) to place a breakpoint. Trigger the action in the webpage to pause execution and inspect active variable values.</p>
+        </div>
+      </section>
+      
+      <a href="#" onclick="window.close(); return false;" class="close-btn">Close Help Window</a>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 5: Alignment and Reordering</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .align-box {
+            background-color: #4f46e5;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .demo-row-align {
+            min-height: 200px;
+            background-color: #f3f4f6;
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.5rem;
+        }
+        .reorder-box-1 {
+            background-color: #3b82f6;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        .reorder-box-2 {
+            background-color: #10b981;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <!-- Exercise 5.1: Alignment -->
+        <div class="row align-items-center justify-content-center demo-row-align mb-5 g-3">
+            <div class="col-6 col-md-4">
+                <div class="align-box">
+                    Centred Content
+                </div>
+            </div>
+        </div>
+
+        <!-- Exercise 5.2: Reordering -->
+        <div class="row g-4">
+            <!-- Column A is first on mobile, second on desktop -->
+            <div class="col-12 col-md-6 order-md-2">
+                <div class="reorder-box-1">
+                    <h5>Column A</h5>
+                    <p class="mb-0">Mobile: 1st | Desktop: 2nd</p>
+                </div>
+            </div>
+            <!-- Column B is second on mobile, first on desktop -->
+            <div class="col-12 col-md-6 order-md-1">
+                <div class="reorder-box-2">
+                    <h5>Column B</h5>
+                    <p class="mb-0">Mobile: 2nd | Desktop: 1st</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "Grand Music Festival",
+    "date": "2026-07-15",
+    "category": "Music",
+    "location": "Downtown Park",
+    "seats": 50,
+    "price": 15,
+    "description": "An evening of live performances from local bands, food trucks, and family activities.",
+    "image": "https://picsum.photos/id/453/400/250"
+  },
+  {
+    "id": 2,
+    "name": "Workshop on Baking",
+    "date": "2026-08-10",
+    "category": "Food",
+    "location": "Community Kitchen",
+    "seats": 12,
+    "price": 25,
+    "description": "Learn the secrets of sourdough bread and French pastries from Master Chef Arthur.",
+    "image": "https://picsum.photos/id/292/400/250"
+  },
+  {
+    "id": 3,
+    "name": "Intro to Web Development",
+    "date": "2026-06-30",
+    "category": "Technology",
+    "location": "Community Tech Hub",
+    "seats": 20,
+    "price": 0,
+    "description": "Get started with HTML, CSS, and JavaScript in this hands-on evening workshop.",
+    "image": "https://picsum.photos/id/0/400/250"
+  },
+  {
+    "id": 4,
+    "name": "Sunset Yoga Session",
+    "date": "2026-06-25",
+    "category": "Health",
+    "location": "West Lake Meadows",
+    "seats": 1,
+    "price": 5,
+    "description": "Rejuvenate your body and mind with a guided vinyasa yoga flow during sunset.",
+    "image": "https://picsum.photos/id/507/400/250"
+  },
+  {
+    "id": 5,
+    "name": "Charity Marathon",
+    "date": "2026-05-01",
+    "category": "Sports",
+    "location": "Main Boulevard",
+    "seats": 100,
+    "price": 10,
+    "description": "Annual 5k charity run to raise funds for the local children's hospital. (PAST EVENT)",
+    "image": "https://picsum.photos/id/103/400/250"
+  },
+  {
+    "id": 6,
+    "name": "Intimate Jazz Night",
+    "date": "2026-07-20",
+    "category": "Music",
+    "location": "Blue Note Lounge",
+    "seats": 0,
+    "price": 30,
+    "description": "A cozy evening featuring the local jazz quartet. Very limited seating. (FULL EVENT)",
+    "image": "https://picsum.photos/id/357/400/250"
+  }
+]

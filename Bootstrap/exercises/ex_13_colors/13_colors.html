@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 13: Colors and Backgrounds</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Exercise 13.2: bg-gradient with bg-dark and white text -->
+    <header class="bg-dark bg-gradient text-white py-4 mb-5 shadow">
+        <div class="container">
+            <h1 class="h3 fw-bold mb-0">Admin Dashboard</h1>
+        </div>
+    </header>
+
+    <!-- Exercise 13.1: Contextual backgrounds and text colors -->
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <!-- Primary Card -->
+            <div class="col-md-4">
+                <div class="card bg-primary text-white shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="text-uppercase fw-semibold mb-2">Active Users</h6>
+                        <h2 class="display-6 fw-bold">14,205</h2>
+                        <p class="card-text small text-white-50">+12% increase from yesterday</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Card -->
+            <div class="col-md-4">
+                <div class="card bg-success text-white shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="text-uppercase fw-semibold mb-2">Total Sales</h6>
+                        <h2 class="display-6 fw-bold">$24,930</h2>
+                        <p class="card-text small text-white-50">Goal target achieved 100%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Card -->
+            <div class="col-md-4">
+                <div class="card bg-warning text-dark shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="text-uppercase fw-semibold mb-2">Pending Invoices</h6>
+                        <h2 class="display-6 fw-bold">42</h2>
+                        <p class="card-text small text-dark-50">Requires urgent processing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Card -->
+            <div class="col-md-6">
+                <div class="card bg-danger text-white shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-uppercase fw-semibold mb-2">Critical Incidents</h6>
+                        <h2 class="display-6 fw-bold">3</h2>
+                        <p class="card-text small text-white-50">Sever issues reported in Node 4B</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Card -->
+            <div class="col-md-6">
+                <div class="card bg-info text-dark shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-uppercase fw-semibold mb-2">System Updates</h6>
+                        <h2 class="display-6 fw-bold">v2.4.0</h2>
+                        <p class="card-text small text-dark-50">Next scheduled release: June 10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

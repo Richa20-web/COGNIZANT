@@ -1,0 +1,919 @@
+/* ==========================================
+   CSS3 EXERCISE STYLESHEET
+   Theme: Aurora Heights Community Event Portal
+   ========================================== */
+
+/* 
+   EXERCISE 3 - Universal Selector
+   Reset default margins/paddings and enforce border-box sizing.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 
+   DESIGN TOKENS & VARIABLES
+   Define colors, transitions, and layout units.
+*/
+:root {
+  /* EXERCISE 4 - HEX and RGBA Colors */
+  --bg-dark: #0b0f19;
+  --card-bg: rgba(17, 24, 39, 0.7);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  --primary-brand: #6366f1;         /* Indigo HEX */
+  --primary-brand-rgb: 99, 102, 241; /* Indigo RGB components */
+  --accent-emerald: #10b981;        /* Emerald HEX */
+  --accent-rose: #f43f5e;           /* Rose HEX */
+  
+  --gradient-header: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --gradient-secondary: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* ==========================================
+   BASE & TYPOGRAPHY STYLES (Exercise 5)
+   ========================================== */
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  line-height: 1.6; /* Typography letter space & line height */
+  overflow-x: hidden;
+}
+
+/* 
+   EXERCISE 3 - Element Selector (h2)
+   Styles all major section titles consistently.
+*/
+h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase; /* Exercise 5 text-transform */
+  letter-spacing: 2px;       /* Exercise 5 letter-spacing */
+  text-align: center;        /* Exercise 5 text-align */
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+/* 
+   EXERCISE 3 - Grouping Selector (h3, p)
+   Styles common text elements in card contexts together.
+*/
+h3, p {
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+/* Specific styling for H3 in events/sandboxes */
+h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* Standard description paragraph styling */
+p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7; /* Ensures readability (Exercise 5) */
+}
+
+
+/* ==========================================
+   HEADER & NAVIGATION BAR (Exercise 3 & 6)
+   ========================================== */
+
+/* EXERCISE 3 - ID Selector for the banner/header container */
+#mainHeader {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 15, 25, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 15px 5vw;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: var(--gradient-header);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* EXERCISE 6 - List Navigation Menu & Link Styling */
+.nav-menu {
+  list-style-type: none; /* Removes bullets */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Spacing and padding on list items */
+.nav-menu li {
+  margin: 0 5px;
+}
+
+/* Style links with all 4 pseudo-classes */
+.nav-menu li a:link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Visited style: Keep subtle difference but matching the brand palette */
+.nav-menu li a:visited {
+  color: #b4c6ef;
+}
+
+/* Hover style: Interactive indicator */
+.nav-menu li a:hover {
+  color: #ffffff;
+  background-color: rgba(99, 102, 241, 0.15);
+}
+
+/* Active style: Triggered on mouse down click */
+.nav-menu li a:active {
+  color: var(--accent-emerald);
+  transform: scale(0.95);
+}
+
+/* Call to Action Navigation Button */
+.nav-btn:link {
+  background-color: var(--primary-brand) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+}
+
+.nav-btn:hover {
+  background-color: #4f46e5 !important;
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.5);
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   HERO BANNER & SECTIONS
+   ========================================== */
+
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4vw 80px 4vw;
+}
+
+.hero-section {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.inline-notice {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  display: inline-block;
+  background: rgba(244, 63, 94, 0.1);
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(244, 63, 94, 0.25);
+}
+
+.hero-content h1 {
+  font-family: var(--font-sans);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  color: #ffffff;
+  letter-spacing: -1px;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 40px;
+  color: var(--text-secondary);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Buttons style */
+.cta-button, .cta-secondary {
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+  cursor: pointer;
+  border: none;
+}
+
+.cta-button {
+  background-color: var(--primary-brand);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+.cta-button:hover {
+  background-color: #4f46e5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.cta-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid var(--card-border);
+}
+
+.cta-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   EVENT CARDS LAYOUT (Exercise 3, 4 & 8)
+   ========================================== */
+
+.events-section {
+  padding: 60px 0;
+}
+
+.section-title-wrap {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+/* EXERCISE 4 - Header Linear Gradient visual effect */
+.section-title-wrap h2 {
+  background: var(--gradient-header);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.title-underline {
+  height: 4px;
+  width: 60px;
+  background: var(--gradient-header);
+  margin: 12px auto 0 auto;
+  border-radius: 2px;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 column layout on desktop */
+  gap: 30px;
+}
+
+/* 
+   EXERCISE 3 & 8 - Class Selector with Box Model Properties
+   We define custom borders, margins, and paddings for spacing.
+*/
+.eventCard {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border); /* 1px Border (Box Model) */
+  padding: 24px;                        /* Padding (Box Model) */
+  margin: 16px 0;                       /* Margin (Box Model) */
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.eventCard:hover {
+  transform: translateY(-8px);
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: var(--shadow-lg);
+  background: rgba(17, 24, 39, 0.85);
+}
+
+.card-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+}
+
+.card-badge.green {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-emerald);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.card-badge.purple {
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.card-badge.blue {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.card-img-placeholder {
+  height: 150px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.08) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.placeholder-emoji {
+  font-size: 3rem;
+}
+
+.event-desc {
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--card-border);
+  padding-top: 15px;
+  margin-bottom: 20px;
+}
+
+.card-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-brand);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.card-link:hover {
+  color: #818cf8;
+}
+
+
+/* ==========================================
+   EXERCISE 9 - MULTI-COLUMN NEWS BULLETIN
+   ========================================== */
+
+.bulletin-section {
+  padding: 60px 0;
+}
+
+.bulletin-columns {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid rgba(255, 255, 255, 0.15); /* rule separating columns */
+  background: rgba(255, 255, 255, 0.02);
+  padding: 35px;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+}
+
+.bulletin-para {
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.dropcap {
+  font-family: var(--font-serif);
+  float: left;
+  font-size: 3.5rem;
+  line-height: 0.8;
+  font-weight: 800;
+  padding-right: 8px;
+  padding-top: 4px;
+  color: var(--primary-brand);
+}
+
+
+/* ==========================================
+   EXERCISE 8 - VOLUNTEER FORM & OUTLINE
+   ========================================== */
+
+.registration-section {
+  padding: 60px 0;
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+}
+
+.section-sub {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.registry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Input elements stylings */
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--card-border);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  color: #ffffff;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  outline: none; /* Disable default browser outline to style custom outline */
+}
+
+/* 
+   EXERCISE 8 - Outline to highlight selected fields
+   Demonstrates custom outline offsets and glowing colors on focus.
+*/
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-brand);
+  outline: 2px solid var(--primary-brand);
+  outline-offset: 3px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+
+/* ==========================================
+   EXERCISE 7 - SCHEDULE TABLE STYLING
+   ========================================== */
+
+.schedule-section {
+  padding: 60px 0;
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Main Table styling */
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse; /* Merges adjacent cell borders */
+  font-size: 0.95rem;
+}
+
+/* Cells padding, text alignment, and borders */
+.schedule-table th, 
+.schedule-table td {
+  padding: 16px 20px;
+  text-align: center; /* Center-align text in table cells */
+  border-bottom: 1px solid var(--card-border);
+}
+
+.schedule-table th {
+  background: rgba(99, 102, 241, 0.12);
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+/* 
+   EXERCISE 7 - Zebra striping
+   Applies distinct backgrounds to alternate table rows.
+*/
+.schedule-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Hover highlights on table rows */
+.schedule-table tbody tr:hover {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 30px;
+  display: inline-block;
+}
+
+.status-pill.status-active {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.status-pill.status-pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+
+/* ==========================================
+   EXERCISE 8 - INTERACTIVE SANDBOX LAYOUT
+   ========================================== */
+
+.sandbox-section {
+  padding: 60px 0;
+}
+
+.sandbox-desc {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.sandbox-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.sandbox-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary-brand);
+  border: 1px solid var(--primary-brand);
+  transition: all 0.2s ease;
+}
+
+.sandbox-btn:hover {
+  background: var(--primary-brand);
+  color: white;
+}
+
+.sandbox-btn.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid var(--card-border);
+}
+
+.sandbox-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sandbox-display-panel {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.sandbox-item-wrapper {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  padding: 30px;
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  min-height: 250px;
+}
+
+/* Sandbox Demo Cards */
+.sandbox-demo-card {
+  flex: 1;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid transparent;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.target-card {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.sibling-card {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.card-num {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.target-card .card-num {
+  color: #818cf8;
+}
+
+.sibling-card .card-num {
+  color: var(--accent-emerald);
+}
+
+.code-explain-box {
+  background: rgba(11, 15, 25, 0.9);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.code-explain-header {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.explanation-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.explanation-text code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: var(--accent-rose);
+}
+
+
+/* ==========================================
+   EXERCISE 11 - DEBUGGER WALKTHROUGH PANEL
+   ========================================== */
+
+.debug-guide-section {
+  margin-top: 60px;
+}
+
+.debug-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.debug-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.debug-intro {
+  margin-bottom: 20px;
+}
+
+.debug-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.debug-list li {
+  color: var(--text-secondary);
+}
+
+.debug-list strong {
+  color: #ffffff;
+}
+
+.debug-list kbd {
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  color: #f8fafc;
+  font-family: monospace;
+  box-shadow: 0 2px 0 #1e293b;
+}
+
+
+/* ==========================================
+   FOOTER STYLING
+   ========================================== */
+
+.main-footer {
+  border-top: 1px solid var(--card-border);
+  padding: 40px 0;
+  margin-top: 80px;
+  background: rgba(11, 15, 25, 0.95);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+
+/* ==========================================
+   EXERCISE 10 - RESPONSIVE WEB DESIGN & MEDIA QUERIES
+   ========================================== */
+
+/* Add a media query for screens smaller than 768px */
+@media screen and (max-width: 768px) {
+  
+  /* Stack navigation links vertically instead of horizontally */
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px 0;
+  }
+  
+  .nav-menu {
+    flex-direction: column;
+    width: 100%;
+    gap: 5px;
+  }
+  
+  .nav-menu li {
+    width: 100%;
+    text-align: center;
+    margin: 2px 0;
+  }
+  
+  .nav-menu li a:link {
+    display: block;
+    width: 100%;
+    padding: 10px;
+  }
+  
+  /* Reduce font sizes and layout spacing for small screens */
+  .hero-content h1 {
+    font-size: 2.2rem; /* Reduced from 3.5rem */
+  }
+  
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+  
+  h2 {
+    font-size: 1.6rem; /* Reduced h2 size */
+  }
+  
+  /* Flex/Grid responsive stacking for Event Cards (Flexible layouts using percentages/flex) */
+  .events-grid {
+    grid-template-columns: 1fr; /* Stack event cards into single column */
+    gap: 20px;
+  }
+  
+  .eventCard {
+    margin: 10px 0;
+    padding: 20px; /* Reduced padding on mobile */
+  }
+  
+  /* Newspaper Bulletin: reduce to single column or adapt rules */
+  .bulletin-columns {
+    column-count: 1; /* Stack newspaper columns vertically */
+    column-gap: 0;
+    padding: 20px;
+  }
+  
+  /* Form: stack inputs vertically */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  /* Sandbox panel layout stacking */
+  .sandbox-display-panel {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .sandbox-item-wrapper {
+    flex-direction: column; /* Stack Card A and B vertically on mobile */
+    min-height: auto;
+  }
+  
+  /* Table: scroll wrapper manages overflows, make table slightly more compact */
+  .schedule-table th, 
+  .schedule-table td {
+    padding: 12px 10px;
+    font-size: 0.85rem;
+  }
+  
+  /* Flexible margins/paddings using percentages */
+  .main-content {
+    padding-bottom: 40px;
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 12: Spacing Utilities</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .spacing-demo {
+            background-color: #e2e8f0;
+            border: 2px solid #cbd5e1;
+        }
+        .spacing-inner {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: bold;
+            padding: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <!-- Exercise 12.1: Margin and Padding Demos -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card p-4 shadow-sm bg-white">
+                    <h5>Margin Demonstration (m-3, mt-4)</h5>
+                    <p class="text-muted">Outer margins create space around elements.</p>
+                    <div class="spacing-demo mb-3">
+                        <div class="spacing-inner m-3">m-3 (Margin all sides)</div>
+                    </div>
+                    <div class="spacing-demo">
+                        <div class="spacing-inner mt-4">mt-4 (Margin top)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card p-4 shadow-sm bg-white">
+                    <h5>Padding Demonstration (p-2, py-5)</h5>
+                    <p class="text-muted">Inner padding pushes the content inside elements away from borders.</p>
+                    <div class="spacing-demo mb-3">
+                        <div class="spacing-inner p-2">p-2 (Padding all sides)</div>
+                    </div>
+                    <div class="spacing-demo">
+                        <div class="spacing-inner py-5">py-5 (Padding vertical top & bottom)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exercise 12.2: Pricing Section Layout -->
+        <div class="row row-cols-1 row-cols-md-3 mb-3 text-center g-4">
+            <!-- Free Plan -->
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm border-0 h-100">
+                    <div class="card-header py-3 bg-white border-bottom">
+                        <h4 class="my-0 fw-normal">Free</h4>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <h1 class="card-title pricing-card-title">$0<small class="text-muted fw-light">/mo</small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li class="mb-2">10 users included</li>
+                                <li class="mb-2">2 GB of storage</li>
+                                <li class="mb-2">Email support</li>
+                                <li>Help center access</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="w-100 btn btn-lg btn-outline-primary mt-auto">Sign up for free</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pro Plan -->
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm border-primary border-2 h-100">
+                    <div class="card-header py-3 bg-primary text-white border-primary">
+                        <h4 class="my-0 fw-normal">Pro</h4>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <h1 class="card-title pricing-card-title">$15<small class="text-muted fw-light">/mo</small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li class="mb-2">20 users included</li>
+                                <li class="mb-2">10 GB of storage</li>
+                                <li class="mb-2">Priority email support</li>
+                                <li>Help center access</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="w-100 btn btn-lg btn-primary mt-auto">Get started</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm border-0 h-100">
+                    <div class="card-header py-3 bg-white border-bottom">
+                        <h4 class="my-0 fw-normal">Enterprise</h4>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <h1 class="card-title pricing-card-title">$29<small class="text-muted fw-light">/mo</small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li class="mb-2">30 users included</li>
+                                <li class="mb-2">15 GB of storage</li>
+                                <li class="mb-2">Phone and email support</li>
+                                <li>Help center access</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="w-100 btn btn-lg btn-primary mt-auto">Contact us</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 2.2: Bootstrap JavaScript Plugins</title>
+    <!-- Link local CSS -->
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5 text-center">
+        <div class="p-5 bg-white rounded-3 shadow-sm">
+            <h2 class="mb-4">Interactive Controls</h2>
+            
+            <!-- Dropdown Example -->
+            <div class="dropdown d-inline-block me-3">
+                <button class="btn btn-primary btn-lg dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                    Dropdown Trigger
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                    <li><a class="dropdown-item" href="#">Action Item</a></li>
+                    <li><a class="dropdown-item" href="#">Another Action</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#">Separated Link</a></li>
+                </ul>
+            </div>
+
+            <!-- Tooltip Example -->
+            <button type="button" class="btn btn-secondary btn-lg" data-bs-toggle="tooltip" data-bs-placement="top" title="This tooltip is powered by Popper.js inside bootstrap.bundle.min.js!">
+                Hover for Tooltip
+            </button>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS (includes Popper.js) -->
+    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize tooltips (required in Bootstrap 5)
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+</body>
+</html>

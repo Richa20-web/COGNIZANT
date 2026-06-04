@@ -1,0 +1,24 @@
+Bootstrap 5 Directory Structure Analysis (Exercise 2.1)
+
+When you download Bootstrap 5 or install it via npm, it contains precompiled assets structured to serve different purposes. Let's analyze the roles of the css, js, and icons folders:
+
+1. CSS Folder (e.g., node_modules/bootstrap/dist/css/)
+   Contains compiled, minified, and source map files for styling.
+   - bootstrap.css: The complete, unminified stylesheet.
+   - bootstrap.min.css: The production-ready minified stylesheet.
+   - bootstrap.rtl.css / bootstrap.rtl.min.css: Styles for Right-to-Left writing systems (e.g., Arabic, Hebrew).
+   - bootstrap-grid.css: Grid-only stylesheet if you don't need the other UI components.
+   - bootstrap-utilities.css: Utility-only stylesheet (flexbox, spacing, colors, etc.).
+
+2. JS Folder (e.g., node_modules/bootstrap/dist/js/)
+   Contains JavaScript plugins that enable interactive components (modals, tooltips, dropdowns, collapsibles, etc.).
+   - bootstrap.js / bootstrap.min.js: Uncompiled/compiled JS plugins. Does NOT include Popper.js (required for tooltips/dropdowns).
+   - bootstrap.bundle.js / bootstrap.bundle.min.js: Recommended file because it bundles Popper.js inside it. Use this for fully-featured dropdowns, popovers, and tooltips without loading Popper separately.
+   - bootstrap.esm.js: ES Module version for importing in modular JavaScript environments.
+
+3. Icons Folder (e.g., node_modules/bootstrap-icons/)
+   Installed separately (usually via npm install bootstrap-icons or downloaded).
+   - Contains custom SVG icons that integrate cleanly with Bootstrap typography and buttons.
+   - bootstrap-icons.css: Stylesheet containing font-face rules for loading icons as icon-font classes (e.g., .bi-alarm).
+   - font/fonts/: Font files (WOFF, WOFF2) used for icon font.
+   - icons/: Individual SVG files for every icon, useful for inline SVGs.

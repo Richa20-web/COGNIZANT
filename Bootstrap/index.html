@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 5 Learning Portal & Interactive Playground</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons for UI -->
+    <link href="node_modules/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS Dashboard Styling (Vanilla CSS) -->
+    <style>
+        :root {
+            --bg-base: #0b0f19;
+            --bg-surface: #131b2e;
+            --bg-element: #1e293b;
+            --text-main: #f8fafc;
+            --text-mute: #94a3b8;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.15);
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --accent: #10b981;
+            --accent-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 320px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* Sidebar Glassmorphism Styling */
+        aside {
+            width: var(--sidebar-width);
+            background-color: var(--bg-surface);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 1.75rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, var(--text-mute));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 0.6rem 0.75rem 0.6rem 2.25rem;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.875rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-mute);
+            font-size: 0.9rem;
+        }
+
+        .sidebar-menu {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1rem 0.75rem;
+        }
+
+        .sidebar-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-menu::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-menu::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 2px;
+        }
+
+        .menu-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-mute);
+            margin: 1.25rem 0.5rem 0.5rem 0.5rem;
+            font-weight: 600;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0.75rem;
+            border-radius: 0.5rem;
+            color: var(--text-mute);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            margin-bottom: 0.25rem;
+            border: 1px solid transparent;
+            gap: 0.75rem;
+        }
+
+        .menu-item:hover {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .menu-item.active {
+            color: var(--text-main);
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .menu-item .exercise-num {
+            font-size: 0.75rem;
+            background-color: rgba(255,255,255,0.1);
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .menu-item.active .exercise-num {
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        /* Main Workspace Panel */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background-color: var(--bg-base);
+        }
+
+        .workspace-header {
+            padding: 1rem 2rem;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .exercise-title-area h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .exercise-title-area p {
+            font-size: 0.85rem;
+            color: var(--text-mute);
+        }
+
+        /* Workspace Tab Controls */
+        .tab-controls {
+            display: flex;
+            background-color: var(--bg-base);
+            padding: 0.25rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            gap: 0.25rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-mute);
+            padding: 0.5rem 1rem;
+            border-radius: 0.35rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background-color: var(--bg-element);
+            color: var(--text-main);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Scale Preview Controls */
+        .preview-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--bg-surface);
+            padding: 0.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .preview-controls span {
+            font-size: 0.8rem;
+            color: var(--text-mute);
+            margin-right: 0.5rem;
+        }
+
+        .size-btn {
+            background-color: var(--bg-element);
+            border: 1px solid var(--border-color);
+            color: var(--text-mute);
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.35rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .size-btn:hover {
+            color: var(--text-main);
+            border-color: var(--text-mute);
+        }
+
+        .size-btn.active {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Workspace Contents View */
+        .workspace-content {
+            flex-grow: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            background-image: radial-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Sandbox Frame container */
+        .preview-frame-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: width 0.3s ease-in-out;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            background-color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Code View Styling */
+        .code-container {
+            width: 100%;
+            height: 100%;
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-header {
+            background-color: #1e293b;
+            padding: 0.75rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-filename {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-mute);
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-mute);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .copy-btn:hover {
+            color: var(--text-main);
+        }
+
+        pre.code-block {
+            margin: 0;
+            padding: 1.5rem;
+            overflow: auto;
+            flex-grow: 1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+            text-align: left;
+        }
+
+        /* Concept Documentation Card */
+        .doc-container {
+            width: 100%;
+            max-width: 850px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .doc-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .doc-container p {
+            font-size: 0.95rem;
+            color: var(--text-mute);
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+        }
+
+        .class-badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .class-badge {
+            background-color: var(--bg-element);
+            border: 1px solid var(--border-color);
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+        }
+
+        .guideline-list {
+            margin-left: 1.5rem;
+            color: var(--text-mute);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .guideline-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Hidden Utility Views */
+        .d-none-view {
+            display: none !important;
+        }
+
+        /* Loader Overlay animation */
+        .loader-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(11, 15, 25, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        .loader-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .loader-spinner {
+            width: 45px;
+            height: 45px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s infinite linear;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside>
+        <div class="sidebar-header">
+            <div class="logo-box">
+                <i class="bi bi-bootstrap-fill logo-icon"></i>
+                <div class="logo-text">Bootstrap 5 Hub</div>
+            </div>
+            <div class="search-container">
+                <i class="bi bi-search"></i>
+                <input type="text" id="search-input" placeholder="Search exercises..." onkeyup="filterExercises()">
+            </div>
+        </div>
+
+        <div class="sidebar-menu" id="menu-container">
+            <!-- Dynamic Menu items go here -->
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main>
+        <div class="workspace-header">
+            <div class="exercise-title-area">
+                <h2 id="active-title">Loading...</h2>
+                <p id="active-desc">Selected exercise description</p>
+            </div>
+            
+            <div class="tab-controls">
+                <button class="tab-btn active" id="tab-preview-btn" onclick="switchTab('preview')">
+                    <i class="bi bi-play-circle"></i> Live Preview
+                </button>
+                <button class="tab-btn" id="tab-code-btn" onclick="switchTab('code')">
+                    <i class="bi bi-code-slash"></i> View Source
+                </button>
+                <button class="tab-btn" id="tab-doc-btn" onclick="switchTab('doc')">
+                    <i class="bi bi-journal-text"></i> Syllabus & Concepts
+                </button>
+            </div>
+        </div>
+
+        <!-- Scale Preview Bar (Visible only when preview tab is active) -->
+        <div class="preview-controls" id="preview-control-bar">
+            <span><i class="bi bi-display"></i> View Width:</span>
+            <button class="size-btn active" id="btn-size-full" onclick="resizePreview('100%', this)">Desktop (100%)</button>
+            <button class="size-btn" id="btn-size-laptop" onclick="resizePreview('1024px', this)">Laptop (1024px)</button>
+            <button class="size-btn" id="btn-size-tablet" onclick="resizePreview('768px', this)">Tablet (768px)</button>
+            <button class="size-btn" id="btn-size-mobile" onclick="resizePreview('375px', this)">Mobile (375px)</button>
+        </div>
+
+        <!-- WORKSPACE AREA -->
+        <div class="workspace-content">
+            <!-- Loader Overlay -->
+            <div class="loader-overlay" id="loading-overlay">
+                <div class="loader-spinner"></div>
+            </div>
+
+            <!-- Preview Iframe View -->
+            <div class="preview-frame-container" id="view-preview">
+                <iframe id="preview-frame" src=""></iframe>
+            </div>
+
+            <!-- Code Inspector View -->
+            <div class="code-container d-none-view" id="view-code">
+                <div class="code-header">
+                    <span class="code-filename" id="source-filename">index.html</span>
+                    <button class="copy-btn" onclick="copySourceCode()" title="Copy Code">
+                        <i class="bi bi-clipboard" id="copy-icon"></i> Copy
+                    </button>
+                </div>
+                <pre class="code-block"><code id="code-content"></code></pre>
+            </div>
+
+            <!-- Syllabus / Documentation View -->
+            <div class="doc-container d-none-view" id="view-doc">
+                <h3 id="doc-title">Concepts Overview</h3>
+                <p id="doc-intro">Brief concept description.</p>
+                
+                <h5 class="mb-2 text-light">Key Bootstrap Classes Taught:</h5>
+                <div class="class-badge-grid" id="doc-classes">
+                    <!-- Dynamic badges -->
+                </div>
+
+                <h5 class="mb-2 text-light">Exercise Guidelines:</h5>
+                <ul class="guideline-list" id="doc-guidelines">
+                    <!-- Dynamic list items -->
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS Logic -->
+    <script>
+        // Exercise curriculum database
+        const exercises = [
+            {
+                id: "1.1",
+                category: "1. Setup & Installation",
+                title: "Bootstrap 5 via CDN",
+                desc: "Connecting Bootstrap 5 styles instantly using remote Content Delivery Networks.",
+                url: "exercises/ex_01_setup/1.1_cdn.html",
+                classes: ["https://cdn.jsdelivr.net/..."],
+                guidelines: [
+                    "Created standard HTML5 skeleton markup.",
+                    "Added the CDN link tag inside the HTML <head> tag.",
+                    "Linked Bootstrap CSS to automatically format default system fonts and elements."
+                ]
+            },
+            {
+                id: "1.2",
+                category: "1. Setup & Installation",
+                title: "Local Asset Linking (npm)",
+                desc: "Offline-first asset setup linking CSS assets installed in local node_modules.",
+                url: "exercises/ex_01_setup/1.2_local.html",
+                classes: ["../../node_modules/.../bootstrap.min.css"],
+                guidelines: [
+                    "Configured dependencies inside a package.json file.",
+                    "Installed Bootstrap packages locally using npm packages utility.",
+                    "Mapped relative file routes to local node_modules for offline rendering."
+                ]
+            },
+            {
+                id: "2.1",
+                category: "2. Structure & Files",
+                title: "Asset Directory Analysis",
+                desc: "Exploring and understanding folders and scripts (CSS/JS/Icons) in Bootstrap distribution.",
+                url: "exercises/ex_02_structure/2.1_structure.txt",
+                classes: ["bootstrap.min.css", "bootstrap.bundle.min.js", "bootstrap-icons.css"],
+                guidelines: [
+                    "Identified purpose of compiled and minified CSS assets.",
+                    "Analyzed Javascript bundling components including Popper.js for drop menus.",
+                    "Understood SVG layouts in icon packs."
+                ]
+            },
+            {
+                id: "2.2",
+                category: "2. Structure & Files",
+                title: "JavaScript Plugins Integration",
+                desc: "Linking Javascript bundle dependencies to support dynamic component reactions.",
+                url: "exercises/ex_02_structure/2.2_js_plugins.html",
+                classes: ["bootstrap.bundle.min.js", "data-bs-toggle", "data-bs-placement", "bootstrap.Tooltip()"],
+                guidelines: [
+                    "Linked bootstrap.bundle.min.js before the closing </body> tag.",
+                    "Initialized individual Tooltip triggers using browser script hooks.",
+                    "Tested dropdown items powered by Popper.js inside the bundle."
+                ]
+            },
+            {
+                id: "3.1",
+                category: "3. Responsive Grid Layouts",
+                title: "Three-Column Grid Stacking",
+                desc: "Grid columns designed to wrap dynamically based on responsive viewport widths.",
+                url: "exercises/ex_03_grid/3_grid.html",
+                classes: ["col-12", "col-md-6", "col-lg-4", "row", "container"],
+                guidelines: [
+                    "Constructed column wrapping widths using breakpoint tags.",
+                    "Configured mobile layouts to stack full-width (col-12).",
+                    "Enabled tablet halves (col-md-6) and desktop thirds (col-lg-4) inside a row container."
+                ]
+            },
+            {
+                id: "4.1",
+                category: "4. Column Layouts & Grid",
+                title: "Sidebar & Content split",
+                desc: "Layout split mapping an administrative side menu to a larger main workspace.",
+                url: "exercises/ex_04_columns/4_columns.html",
+                classes: ["col-md-3", "col-md-9", "container", "row"],
+                guidelines: [
+                    "Designed a responsive two-column grid using a total of 12 columns.",
+                    "Allocated 3 columns for side navigation (col-md-3) on screens >= 768px.",
+                    "Allocated remaining 9 columns (col-md-9) for main text and components."
+                ]
+            },
+            {
+                id: "4.2",
+                category: "4. Column Layouts & Grid",
+                title: "Equal-Width Four Column Layout",
+                desc: "Horizontal segment distribution mapping cards into four matching blocks.",
+                url: "exercises/ex_04_columns/4_columns.html#L38",
+                classes: ["col-sm-3", "row", "col-*"],
+                guidelines: [
+                    "Used col-sm-3 grid classes to allocate four columns of 3 units each.",
+                    "Enabled equal width wrapping starting at small screens (576px+).",
+                    "Ensured automatic stacking below the small screen threshold."
+                ]
+            },
+            {
+                id: "5.1",
+                category: "5. Alignment & Reordering",
+                title: "Flex Centering inside Grid Row",
+                desc: "Centering columns vertically and horizontally inside row heights.",
+                url: "exercises/ex_05_alignment/5_alignment.html",
+                classes: ["justify-content-center", "align-items-center", "row"],
+                guidelines: [
+                    "Created a row box with a min-height constraint.",
+                    "Applied align-items-center to align inner elements vertically.",
+                    "Applied justify-content-center to align inner elements horizontally."
+                ]
+            },
+            {
+                id: "5.2",
+                category: "5. Alignment & Reordering",
+                title: "Responsive Column Reordering",
+                desc: "Swapping vertical display position of grid boxes between mobile and desktop views.",
+                url: "exercises/ex_05_alignment/5_alignment.html#L35",
+                classes: ["order-md-1", "order-md-2", "row"],
+                guidelines: [
+                    "Defined two columns within a grid row.",
+                    "Configured standard DOM sequence (A then B) to stack linearly on mobile.",
+                    "Inverted layout order (B then A) on desktop sizes using order-md-1 and order-md-2 classes."
+                ]
+            },
+            {
+                id: "6.1",
+                category: "6. Flexbox Utilities",
+                title: "Responsive Flex Navbar",
+                desc: "Creating structural direction shifts in header panels without heavy custom CSS.",
+                url: "exercises/ex_06_flexbox/6_flexbox.html",
+                classes: ["d-flex", "flex-column", "flex-md-row", "align-items-center"],
+                guidelines: [
+                    "Mapped navigation container with a display: flex utility (d-flex).",
+                    "Set direction to vertical (flex-column) on smaller mobiles for cleaner links stacking.",
+                    "Triggered direction shifts to horizontal row (flex-md-row) on screens >= 768px."
+                ]
+            },
+            {
+                id: "6.2",
+                category: "6. Flexbox Utilities",
+                title: "Flex Card Alignment",
+                desc: "Aligning inner labels and action buttons on opposing edges of card components.",
+                url: "exercises/ex_06_flexbox/6_flexbox.html#L21",
+                classes: ["d-flex", "justify-content-between", "align-items-center"],
+                guidelines: [
+                    "Created card content container utilizing flex alignment.",
+                    "Used justify-content-between to push the title/description left and buttons right.",
+                    "Used align-items-center to keep buttons vertically centered with text."
+                ]
+            },
+            {
+                id: "7.1",
+                category: "7. Typography",
+                title: "Typography Styles & Weights",
+                desc: "Formatting headings, body text, subheadings, and font weights.",
+                url: "exercises/ex_07_typography/7_typography.html",
+                classes: ["display-1", "display-4", "lead", "text-muted", "fw-bold", "fw-light"],
+                guidelines: [
+                    "Used display-* classes to render large hero heading styles.",
+                    "Applied lead classes to distinguish paragraph highlights.",
+                    "Toggled text weights dynamically using fw-* utility classes."
+                ]
+            },
+            {
+                id: "7.2",
+                category: "7. Typography",
+                title: "Text Transformations",
+                desc: "Applying automatic casing formatting to content strings.",
+                url: "exercises/ex_07_typography/7_typography.html#L23",
+                classes: ["text-uppercase", "text-lowercase", "text-capitalize"],
+                guidelines: [
+                    "Applied text-uppercase to transform all letters to capitals.",
+                    "Applied text-lowercase to transform letters to lowercase.",
+                    "Applied text-capitalize to format title cases (caps first letter)."
+                ]
+            },
+            {
+                id: "8.1",
+                category: "8. Form Controls",
+                title: "User Registration Form",
+                desc: "Assembling registration inputs with input groups and validation indicators.",
+                url: "exercises/ex_08_forms/8_forms.html",
+                classes: ["form-control", "form-check", "input-group", "input-group-text"],
+                guidelines: [
+                    "Wrapped fields in form-control classes for standardized sizing and borders.",
+                    "Constructed input-group elements combining tags and text fields.",
+                    "Styled custom checkboxes and validation states with form-check."
+                ]
+            },
+            {
+                id: "8.2",
+                category: "8. Form Controls",
+                title: "Floating Label Login",
+                desc: "Designing modern fields where placeholder labels float on focus.",
+                url: "exercises/ex_08_forms/8_forms.html#L41",
+                classes: ["form-floating", "form-control"],
+                guidelines: [
+                    "Wrapped inputs and labels inside form-floating divs.",
+                    "Ensured <input> tags come first and define placeholders.",
+                    "Enabled label transitions to float upwards on focus or input text."
+                ]
+            },
+            {
+                id: "9.1",
+                category: "9. Buttons",
+                title: "Contextual & Outline Variants",
+                desc: "Constructing buttons matching standard contextual states and outlines.",
+                url: "exercises/ex_09_buttons/9_buttons.html",
+                classes: ["btn", "btn-primary", "btn-secondary", "btn-outline-*", "btn-link"],
+                guidelines: [
+                    "Created standard solid button context shapes (primary, success, danger, warning, etc.).",
+                    "Styled lighter outline button profiles using btn-outline-*.",
+                    "Integrated links matching the layout theme using btn-link."
+                ]
+            },
+            {
+                id: "9.2",
+                category: "9. Buttons",
+                title: "Groups & Checkbox Toggles",
+                desc: "Assembling lists of options, including input checkbox controls styled as buttons.",
+                url: "exercises/ex_09_buttons/9_buttons.html#L30",
+                classes: ["btn-group", "btn-check", "btn-outline-primary"],
+                guidelines: [
+                    "Wrapped multiple buttons in btn-group to align their edges.",
+                    "Used hidden checkboxes coupled with btn-check tags.",
+                    "Configured label targets to act as customizable check switches."
+                ]
+            },
+            {
+                id: "10.1",
+                category: "10. Navbars & Navigation",
+                title: "Brand Navbar with Search",
+                desc: "Assembling top sticky navigation bars with logo brands and search inputs.",
+                url: "exercises/ex_10_navigation/10_navigation.html",
+                classes: ["navbar", "navbar-expand-lg", "navbar-dark", "navbar-toggler", "collapse"],
+                guidelines: [
+                    "Constructed expanding header wraps using navbar-expand-lg.",
+                    "Created navbar-toggler burger icons for responsive mobile displays.",
+                    "Embedded inline forms styled with flex layouts inside collapsed wrappers."
+                ]
+            },
+            {
+                id: "10.2",
+                category: "10. Navbars & Navigation",
+                title: "Navigation Tabs & Pills",
+                desc: "Constructing local tabs and pill navigation buttons for pages.",
+                url: "exercises/ex_10_navigation/10_navigation.html#L33",
+                classes: ["nav", "nav-tabs", "nav-pills", "active"],
+                guidelines: [
+                    "Assembled local panel tabs using nav and nav-tabs.",
+                    "Created rounded button navigation pills using nav-pills.",
+                    "Toggled active highlights using active classes."
+                ]
+            },
+            {
+                id: "11.1",
+                category: "11. Cards & Media",
+                title: "Profile Card Layout",
+                desc: "Building a user portfolio card containing images, subtitles, and actions.",
+                url: "exercises/ex_11_cards/11_cards.html",
+                classes: ["card", "card-body", "card-title", "card-img-top", "card-subtitle"],
+                guidelines: [
+                    "Assembled card containers utilizing card wrappers.",
+                    "Embedded high-quality header cover images using card-img-top.",
+                    "Created title grids inside card-body modules."
+                ]
+            },
+            {
+                id: "11.2",
+                category: "11. Cards & Media",
+                title: "Media Object Layout (Flex)",
+                desc: "Nesting image avatars to the left of content streams using flex grids.",
+                url: "exercises/ex_11_cards/11_cards.html#L21",
+                classes: ["d-flex", "flex-shrink-0", "flex-grow-1", "ms-3"],
+                guidelines: [
+                    "Analyzed deprecation of the old .media component in Bootstrap 5.",
+                    "Implemented responsive media elements using flex display (d-flex).",
+                    "Used flex-shrink-0 to prevent avatars shrinking under text volume."
+                ]
+            },
+            {
+                id: "12.1",
+                category: "12. Spacing Utilities",
+                title: "Margin & Padding Demos",
+                desc: "Using outer spacing margins and inner padding sizes to balance pages.",
+                url: "exercises/ex_12_spacing/12_spacing.html",
+                classes: ["m-3", "mt-4", "p-2", "py-5"],
+                guidelines: [
+                    "Analyzed margin spacers (m-3, mt-4) on outer component boxes.",
+                    "Applied inside padding spacers (p-2, py-5) to shift nested blocks.",
+                    "Reviewed responsive padding ranges (1-5 sizes)."
+                ]
+            },
+            {
+                id: "12.2",
+                category: "12. Spacing Utilities",
+                title: "Responsive Pricing Section",
+                desc: "Creating spacing grids and cards in pricing sections.",
+                url: "exercises/ex_12_spacing/12_spacing.html#L37",
+                classes: ["py-3", "p-4", "mb-4", "mt-auto", "row-cols-md-3"],
+                guidelines: [
+                    "Assembled three tier comparative pricing tiers.",
+                    "Optimized card padding spacing to maintain visual alignment.",
+                    "Used mt-auto to push buttons cleanly to the cards base."
+                ]
+            },
+            {
+                id: "13.1",
+                category: "13. Colors & Backgrounds",
+                title: "Colored Admin Metrics",
+                desc: "Using background contextual colors and matching text highlights in dashboard panels.",
+                url: "exercises/ex_13_colors/13_colors.html#L15",
+                classes: ["bg-primary", "bg-success", "bg-warning", "bg-danger", "text-white", "text-dark"],
+                guidelines: [
+                    "Assigned backgrounds based on alert categories (danger, warning, success).",
+                    "Balanced readability by matching light backgrounds with text-dark.",
+                    "Balanced dark backgrounds with text-white and text-white-50 subtitling."
+                ]
+            },
+            {
+                id: "13.2",
+                category: "13. Colors & Backgrounds",
+                title: "Gradient Headers (bg-gradient)",
+                desc: "Adding gradient details to dark page dividers.",
+                url: "exercises/ex_13_colors/13_colors.html",
+                classes: ["bg-dark", "bg-gradient", "text-white"],
+                guidelines: [
+                    "Styled header banner using bg-dark background color.",
+                    "Applied bg-gradient utility class to add a subtle linear highlight gradient.",
+                    "Maintained contrast by enforcing absolute white heading texts."
+                ]
+            },
+            {
+                id: "14.1",
+                category: "14. Display & Visibility",
+                title: "Selective Breakpoint Visibility",
+                desc: "Showing and hiding page components dynamically based on viewport widths.",
+                url: "exercises/ex_14_display/14_display.html",
+                classes: ["d-none", "d-md-block", "d-lg-flex", "d-block", "d-md-none"],
+                guidelines: [
+                    "Hided mobile headers on desktops using d-block d-md-none.",
+                    "Configured desktop-only boxes using d-none d-md-block.",
+                    "Toggled flex container alignments specifically for large screens using d-lg-flex."
+                ]
+            },
+            {
+                id: "14.2",
+                category: "14. Display & Visibility",
+                title: "Responsive Sidebar Drawer",
+                desc: "Sidebar element configured to display only on larger screen sizes.",
+                url: "exercises/ex_14_display/14_display.html#L38",
+                classes: ["col-md-3", "d-none", "d-md-block", "col-12"],
+                guidelines: [
+                    "Defined side navigation grid wrapper.",
+                    "Enforced hidden display state by default (d-none) for smaller mobiles.",
+                    "Restored visibility (d-md-block) on viewports >= 768px."
+                ]
+            },
+            {
+                id: "15.1",
+                category: "15. Borders & Shadows",
+                title: "Border Styles & Circular Masks",
+                desc: "Applying thick primary borders and circular masks to profile photos.",
+                url: "exercises/ex_15_borders/15_borders.html",
+                classes: ["border", "border-primary", "border-3", "rounded-circle"],
+                guidelines: [
+                    "Added base border lines around profile photos.",
+                    "Assigned primary contextual color overrides (border-primary).",
+                    "Thickened border line widths (border-3) and masked image shapes to circles (rounded-circle)."
+                ]
+            },
+            {
+                id: "15.2",
+                category: "15. Borders & Shadows",
+                title: "Card Shadows & Rounded Pill Inputs",
+                desc: "Elevating card panels using shadow and styling inputs with pill borders.",
+                url: "exercises/ex_15_borders/15_borders.html#L21",
+                classes: ["shadow", "shadow-lg", "shadow-sm", "rounded-pill"],
+                guidelines: [
+                    "Applied shadow-lg on card decks to provide high visual elevation.",
+                    "Styled input fields using rounded-pill for smooth, circular shapes.",
+                    "Added soft shadow-sm overlays around inputs."
+                ]
+            },
+            {
+                id: "16.1",
+                category: "16. Positioning",
+                title: "Sticky Fixed Footers",
+                desc: "Fixing footer content panels to lock at the bottom of viewports.",
+                url: "exercises/ex_16_positioning/16_positioning.html#L32",
+                classes: ["position-fixed", "bottom-0", "start-0", "end-0", "w-100"],
+                guidelines: [
+                    "Positioned footer container to lock in view overlays using position-fixed.",
+                    "Pinned the container at the viewport bottom (bottom-0 start-0 end-0).",
+                    "Enforced full-width layout scaling (w-100) and layer indexing (z-index)."
+                ]
+            },
+            {
+                id: "16.2",
+                category: "16. Positioning",
+                title: "Absolute Overlay Badges",
+                desc: "Overlaying status badges on relative images.",
+                url: "exercises/ex_16_positioning/16_positioning.html",
+                classes: ["position-relative", "position-absolute", "top-0", "start-0"],
+                guidelines: [
+                    "Mapped parent cards using relative positioning (position-relative).",
+                    "Placed promo text tags using absolute positioning (position-absolute).",
+                    "Anchored badges to top edges (top-0 start-0) with offset margins (m-3)."
+                ]
+            },
+            {
+                id: "17.1",
+                category: "17. Icons Integration",
+                title: "Social Footer Icons",
+                desc: "Using font-based icon classes in page footer social links.",
+                url: "exercises/ex_17_icons/17_icons.html#L33",
+                classes: ["bi", "bi-github", "bi-twitter-x", "bi-linkedin", "fs-4"],
+                guidelines: [
+                    "Connected local font stylesheets (bootstrap-icons.css) in headers.",
+                    "Inserted SVG icon symbols inside anchors using class tags.",
+                    "Adjusted icon sizes cleanly using typography scale helpers (fs-4)."
+                ]
+            },
+            {
+                id: "17.2",
+                category: "17. Icons Integration",
+                title: "Icon-Only Control Buttons",
+                desc: "Creating icon action triggers styled with screen reader accessibility attributes.",
+                url: "exercises/ex_17_icons/17_icons.html",
+                classes: ["btn", "aria-label", "bi-pencil-square", "bi-trash-fill"],
+                guidelines: [
+                    "Removed text descriptors from action buttons.",
+                    "Inserted vector action glyphs inside button bounds.",
+                    "Enforced screen reader compatibility using aria-label markup tags."
+                ]
+            },
+            {
+                id: "18.1",
+                category: "18. JavaScript Plugins",
+                title: "Interactive Modal Popup",
+                desc: "Constructing overlays that focus dialog content and block backpage clicks.",
+                url: "exercises/ex_18_js_plugins/18_js_plugins.html",
+                classes: ["modal", "fade", "modal-dialog", "modal-content", "data-bs-toggle", "data-bs-target"],
+                guidelines: [
+                    "Defined target modal cards with close triggers.",
+                    "Mapped buttons with toggle attributes pointing to the modal ID.",
+                    "Enabled backdrop animations (fade) and vertical centering (modal-dialog-centered)."
+                ]
+            },
+            {
+                id: "18.2",
+                category: "18. JavaScript Plugins",
+                title: "Collapsible FAQ Accordion",
+                desc: "Creating expanding/collapsing FAQ accordion panels using JavaScript hooks.",
+                url: "exercises/ex_18_js_plugins/18_js_plugins.html#L21",
+                classes: ["accordion", "accordion-item", "accordion-header", "accordion-collapse", "collapse"],
+                guidelines: [
+                    "Assembled main accordion containers.",
+                    "Constructed toggle headers that collapse targets dynamically.",
+                    "Configured data-bs-parent links to keep only one item open at a time."
+                ]
+            },
+            {
+                id: "19.1",
+                category: "19. Customization with Sass",
+                title: "Sass Setup & Integration",
+                desc: "Installing sass compilation engines and importing Bootstrap source directories.",
+                url: "exercises/ex_19_sass/19_sass.html",
+                classes: ["npm install sass", "@import", "bootstrap.scss"],
+                guidelines: [
+                    "Configured devDependencies including Sass compiler.",
+                    "Created entry custom.scss file importing the core Bootstrap scss library.",
+                    "Compiled theme configurations to css/custom.css using terminal scripts."
+                ]
+            },
+            {
+                id: "19.2",
+                category: "19. Customization with Sass",
+                title: "Recompiling Theme Overrides",
+                desc: "Redefining variables like brand color and layout border radii directly in Sass.",
+                url: "exercises/ex_19_sass/19_sass.html#L15",
+                classes: ["$primary", "$border-radius", "custom-theme-card"],
+                guidelines: [
+                    "Redefined brand theme overrides ($primary: #e11d48) before core imports.",
+                    "Increased default border radius ranges ($border-radius: 1rem).",
+                    "Compiled and rendered custom rounded shapes and colors in web views."
+                ]
+            }
+        ];
+
+        let activeExercise = exercises[0];
+        let activeTab = 'preview';
+
+        // Initialize Menu
+        function initMenu() {
+            const menuContainer = document.getElementById('menu-container');
+            menuContainer.innerHTML = '';
+            
+            let lastCategory = '';
+            exercises.forEach(ex => {
+                // Category Header
+                if (ex.category !== lastCategory) {
+                    const catHeader = document.createElement('div');
+                    catHeader.className = 'menu-category';
+                    catHeader.innerText = ex.category;
+                    menuContainer.appendChild(catHeader);
+                    lastCategory = ex.category;
+                }
+
+                // Menu Item link
+                const item = document.createElement('a');
+                item.className = 'menu-item';
+                item.id = `menu-item-${ex.id}`;
+                item.onclick = () => selectExercise(ex);
+                
+                item.innerHTML = `
+                    <span class="exercise-num">${ex.id}</span>
+                    <span>${ex.title}</span>
+                `;
+                menuContainer.appendChild(item);
+            });
+
+            // Select first exercise by default
+            selectExercise(exercises[0]);
+        }
+
+        // Select Exercise
+        function selectExercise(ex) {
+            // Update Active Menu State
+            document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+            const activeMenuItem = document.getElementById(`menu-item-${ex.id}`);
+            if (activeMenuItem) activeMenuItem.classList.add('active');
+
+            activeExercise = ex;
+
+            // Update Header Title details
+            document.getElementById('active-title').innerText = `${ex.id}: ${ex.title}`;
+            document.getElementById('active-desc').innerText = ex.desc;
+
+            // Load Preview or Code
+            loadActiveTabContent();
+            updateDocTab();
+        }
+
+        // Load Active Tab contents
+        function loadActiveTabContent() {
+            showLoader();
+            const iframe = document.getElementById('preview-frame');
+            
+            if (activeTab === 'preview') {
+                iframe.src = activeExercise.url;
+                iframe.onload = () => hideLoader();
+            } else if (activeTab === 'code') {
+                // Fetch code content via AJAX
+                const cleanUrl = activeExercise.url.split('#')[0];
+                document.getElementById('source-filename').innerText = cleanUrl.split('/').pop();
+                
+                fetch(cleanUrl)
+                    .then(response => {
+                        if (!response.ok) throw new Error("Network response error loading source.");
+                        return response.text();
+                    })
+                    .then(text => {
+                        const escapedText = escapeHtml(text);
+                        document.getElementById('code-content').innerHTML = escapedText;
+                        hideLoader();
+                    })
+                    .catch(err => {
+                        document.getElementById('code-content').innerText = 
+                            `Failed to load source code automatically. You can read the file directly at:\n${cleanUrl}\n\nNote: If accessing locally via file:// protocol, browser security (CORS) blocks file fetches. Make sure to run using 'npm start' to view code files here!`;
+                        hideLoader();
+                    });
+            } else {
+                hideLoader();
+            }
+        }
+
+        // Update Documentation Tab
+        function updateDocTab() {
+            document.getElementById('doc-title').innerText = activeExercise.title;
+            document.getElementById('doc-intro').innerText = activeExercise.desc;
+            
+            // Render Classes badges
+            const badgeGrid = document.getElementById('doc-classes');
+            badgeGrid.innerHTML = '';
+            activeExercise.classes.forEach(cls => {
+                const badge = document.createElement('span');
+                badge.className = 'class-badge';
+                badge.innerText = cls;
+                badgeGrid.appendChild(badge);
+            });
+
+            // Render Guidelines lists
+            const guideList = document.getElementById('doc-guidelines');
+            guideList.innerHTML = '';
+            activeExercise.guidelines.forEach(guide => {
+                const li = document.createElement('li');
+                li.innerText = guide;
+                guideList.appendChild(li);
+            });
+        }
+
+        // Switch Tab views
+        function switchTab(tab) {
+            activeTab = tab;
+            
+            // Toggle active classes
+            document.getElementById('tab-preview-btn').classList.toggle('active', tab === 'preview');
+            document.getElementById('tab-code-btn').classList.toggle('active', tab === 'code');
+            document.getElementById('tab-doc-btn').classList.toggle('active', tab === 'doc');
+
+            // Toggle views display
+            document.getElementById('view-preview').classList.toggle('d-none-view', tab !== 'preview');
+            document.getElementById('preview-control-bar').classList.toggle('d-none-view', tab !== 'preview');
+            document.getElementById('view-code').classList.toggle('d-none-view', tab !== 'code');
+            document.getElementById('view-doc').classList.toggle('d-none-view', tab !== 'doc');
+
+            loadActiveTabContent();
+        }
+
+        // Resize Preview iframe container
+        function resizePreview(width, btn) {
+            document.getElementById('view-preview').style.width = width;
+            
+            document.querySelectorAll('.size-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // Search Filter
+        function filterExercises() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const items = document.querySelectorAll('.menu-item');
+            
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                const matched = text.includes(query);
+                item.style.display = matched ? 'flex' : 'none';
+            });
+            
+            // Hide category headers if they contain no visible children
+            const categories = document.querySelectorAll('.menu-category');
+            categories.forEach(cat => {
+                let sibling = cat.nextElementSibling;
+                let hasVisibleChild = false;
+                while (sibling && !sibling.classList.contains('menu-category')) {
+                    if (sibling.style.display !== 'none') {
+                        hasVisibleChild = true;
+                        break;
+                    }
+                    sibling = sibling.nextElementSibling;
+                }
+                cat.style.display = hasVisibleChild ? 'block' : 'none';
+            });
+        }
+
+        // Helper: Escape HTML characters for rendering inside <code> blocks
+        function escapeHtml(string) {
+            return string
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Copy source code to clipboard
+        function copySourceCode() {
+            const codeText = document.getElementById('code-content').innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                const icon = document.getElementById('copy-icon');
+                icon.className = 'bi bi-check-lg';
+                setTimeout(() => {
+                    icon.className = 'bi bi-clipboard';
+                }, 2000);
+            });
+        }
+
+        // Loader handlers
+        function showLoader() {
+            document.getElementById('loading-overlay').classList.add('active');
+        }
+        function hideLoader() {
+            document.getElementById('loading-overlay').classList.remove('active');
+        }
+
+        // Kick off on page load
+        window.addEventListener('DOMContentLoaded', initMenu);
+    </script>
+</body>
+</html>

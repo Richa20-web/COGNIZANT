@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 9: Buttons and Button Groups</title>
+    <link href="../../node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <!-- Exercise 9.1: Contextual Button Classes -->
+        <div class="card p-4 mb-4 shadow-sm bg-white">
+            <div class="mb-4">
+                <h6 class="text-muted mb-2">Solid Buttons</h6>
+                <button type="button" class="btn btn-primary me-2 mb-2">Primary</button>
+                <button type="button" class="btn btn-secondary me-2 mb-2">Secondary</button>
+                <button type="button" class="btn btn-success me-2 mb-2">Success</button>
+                <button type="button" class="btn btn-danger me-2 mb-2">Danger</button>
+                <button type="button" class="btn btn-warning me-2 mb-2">Warning</button>
+                <button type="button" class="btn btn-info me-2 mb-2">Info</button>
+                <button type="button" class="btn btn-light me-2 mb-2">Light</button>
+                <button type="button" class="btn btn-dark me-2 mb-2">Dark</button>
+                <button type="button" class="btn btn-link mb-2">Link</button>
+            </div>
+
+            <div>
+                <h6 class="text-muted mb-2">Outline Buttons (btn-outline-*)</h6>
+                <button type="button" class="btn btn-outline-primary me-2 mb-2">Primary Outline</button>
+                <button type="button" class="btn btn-outline-secondary me-2 mb-2">Secondary Outline</button>
+                <button type="button" class="btn btn-outline-success me-2 mb-2">Success Outline</button>
+                <button type="button" class="btn btn-outline-danger me-2 mb-2">Danger Outline</button>
+                <button type="button" class="btn btn-outline-warning me-2 mb-2">Warning Outline</button>
+                <button type="button" class="btn btn-outline-info me-2 mb-2">Info Outline</button>
+                <button type="button" class="btn btn-outline-dark me-2 mb-2">Dark Outline</button>
+            </div>
+        </div>
+
+        <!-- Exercise 9.2: Button Groups & Toggles -->
+        <div class="card p-4 shadow-sm bg-white">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h6 class="text-muted mb-3">Button Group (btn-group)</h6>
+                    <div class="btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="btn btn-primary">Left</button>
+                        <button type="button" class="btn btn-primary">Middle</button>
+                        <button type="button" class="btn btn-primary">Right</button>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted mb-3">Checkbox Toggle Buttons</h6>
+                    <div class="d-flex gap-2">
+                        <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off">
+                        <label class="btn btn-outline-primary" for="btncheck1">Option A</label>
+
+                        <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off" checked>
+                        <label class="btn btn-outline-success" for="btncheck2">Option B</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
